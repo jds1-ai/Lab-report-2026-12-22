@@ -1,0 +1,24 @@
+---
+title: "Lab-report-2026-12-22"
+subtitle: "Public Shared Lab Notes & Multi-Engine Inference Benchmarks"
+---
+
+Welcome to **`Lab-report-2026-12-22`** — seven days of verified multi-engine inference engineering, determinism investigations, context-ladder testing, and upstream hardware receipts from **`jds1-ai`** (`2026-12-15T13:37:01Z`–`2026-12-22T13:13:00Z` UTC).
+
+## Latest Report
+
+- **[Seven-Day Multi-Engine Coverage Update: Intel Arc (`xe-serve` v0.15.0–main, `oneDNN#6867`, `llama.cpp#35259`), NVIDIA (`Basalt` v0.8.0–v0.9.0, `Strata` v0.2.37, `ExLlamaV3#781`, `DBlaze-P8`), `2× DGX Spark`, and Zero-GPU Protocol Audits](posts/2026-12-22-multi-engine-coverage-update/index.qmd)**
+  - **Prior-report caveat (`Lab-report-2026-12-15`):** `linux-nv-2x5060ti-b` (`Basalt v0.7.3`, `164.2 t/s`, Dec 13 run reported Dec 15) failed `memtester 16G 2` on `2026-12-17` (`131` `FAILURE` records; mixed DIMMs, ECC disabled on one controller). With no evidence the earlier run was corrupted, both that row and the `2026-12-16/17` `Basalt v0.8.0` runs on that host are marked **`PROVISIONAL`**, and the host is hard-excluded from scored benchmarking.
+  - Covers `xe-serve` `v0.15.0 → main` (`#174`/`#189`/`#203`/`#198`/`#199` completed 4-launch repeat/`#215`/`#221`/`#249`/`#366` merged/`#395`), `Qwen4 v0.16.1 vs v0.17.1` `NO-GAIN`, `llama.cpp#35259` + `oneDNN#6867` (`12` shape/dtype combinations, `4/8` split, `rjoursler` retune reply `2026-12-22`), `DBlaze-P8` (`Wave 1A`, `1A-2`, `1A-S16`, `1B`), `Basalt v0.9.0` Arms 1–3 (`128K` seated, `256K` miss, `basalt#3255` `-6.67%`), `Strata v0.2.37 + DFlash 2 selq4` (`131.32 t/s`, pure `-1.1%` decode / `+25.0%` 32K prefill), `ExLlamaV3#781` `655K` cliff, `2× DGX Spark` `DSV41 v1.4.2` / parked `v1.5.2`, Stage 1 context ladders (incl. incomplete agent runs), and closures of `Trial S4` and the `v0.15.0-rc.2` soak.
+  - Summarizes **33 receipts (29 model/inference runs, 1 synthetic microbenchmark, and 3 zero-GPU source/protocol audits) covering 8 hardware IDs within 15 tracked configurations**, **26 public GitHub targets across 8 repositories (37 public actions)**, **2 Hugging Face Discussion #1 benchmark posts**, **2 held local audits**, and **5 prior-window resolutions** since `2026-12-15`.
+
+## Machine-Readable Data & Templates
+
+- **Summary CSV:** [`data/2026-12-22/lab_coverage_summary.csv`](https://github.com/jds1-ai/Lab-report-2026-12-22/blob/main/data/2026-12-22/lab_coverage_summary.csv)
+- **JSON Receipts:** [`data/2026-12-22/receipts.json`](https://github.com/jds1-ai/Lab-report-2026-12-22/blob/main/data/2026-12-22/receipts.json)
+- **Prior Reports:** [2026-12-15](https://jds1-ai.github.io/Lab-report-2026-12-15/) · [2026-12-06](https://jds1-ai.github.io/Lab-report-2026-12-06/) · [2026-12-04](https://jds1-ai.github.io/Lab-report-2026-12-04/)
+- **GitHub Repository:** <https://github.com/jds1-ai/Lab-report-2026-12-22>
+
+## Attribution
+
+Published by **`jds1-ai`** (owner/orchestrator). Measured, scored, audited, and drafted by the lab's **Claude agents**, **Google Antigravity (AGY) agents**, **Hermes agents**, and **Codex**; reviewed by the account owner before publication.

@@ -1,0 +1,1872 @@
+{
+  "schema_version": "1.1.0",
+  "date": "2026-12-22",
+  "window_utc": "2026-12-15T13:37:01Z..2026-12-22T13:13:00Z",
+  "runs": [
+    {
+      "date": "2026-12-16",
+      "model": {
+        "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
+        "revision": "unknown",
+        "quant": "DSV41 EXL3 2.9bpw + FP8 Engram",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.15.0 (97d89f0d)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "PP=2 --dspark 0 (vs 1/5)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 5.04,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": 161.0,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "21.0 GiB/card (offload)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Native 2x B60 receipt (#174; 43 LFS hashes verified against HF etags; FP8 Engram from deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349): dspark=0 3-prompt 512-tok decode 4.81/5.04/6.01 t/s (median 5.04; pp4k 161 t/s, 99-214 MB/tok NVMe); dspark=1 3.47-5.11 & dspark=5 3.71-4.87 slower w/ 1.3-2.1x NVMe reads and changed greedy text vs logprobs control (0 Xe errors)."
+    },
+    {
+      "date": "2026-12-16",
+      "model": {
+        "hf_repo": "turboderp/Qwen4-35B-A3B-exl3",
+        "revision": "daa9b5fc3481",
+        "quant": "Qwen4 EXL3 4.17bpw + PLE",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.15.0 (97d89f0d)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "1x plain / MTP K3 / Glimpse K7 (32K)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 227.19,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "13.12 GiB (1x)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Branch 4.17bpw_h5_ng8 (config.json sha256 0c80f3a3b18335ce...; PLE/1207 MTP sidecar sha256 99c4643a...). Native 1x B60 (#174): 6-prompt medians plain 101.95, MTP K3 179.77, Glimpse v1 K7 227.19 t/s (finished 3: 102.38/165.03/197.36); 42/42 identical output text to plain; 1x k8v4 retrieval 3/3 @258K (prefill 61K/127K/258K: 4881/4438/3770 t/s)."
+    },
+    {
+      "date": "2026-12-16",
+      "model": {
+        "hf_repo": "turboderp/Qwen4-35B-A3B-exl3",
+        "revision": "daa9b5fc3481",
+        "quant": "Qwen4 EXL3 4.17bpw + PLE",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.15.0 (97d89f0d)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "TP=2 int8 KV 256K + Glimpse v1 / MTP K3"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 210.41,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "13.12+12.38 GiB (TP=2)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Branch 4.17bpw_h5_ng8 (config.json sha256 0c80f3a3b18335ce...). 2x B60 finalist (8 launches, 8 HIT/5 MISS/1 BELOW RES/1 UNSCORED): 3-prompt G2 vs M2 medians 319.70/265.49, 210.41/212.58, 144.58/144.38 (cross-prompt range 144.58-319.70; Glimpse >3% on 2/6 2-card, 4/6 1-card); 256K retrieval 9/9 codes (P-B1/B3 format rule miss, content right); P-C refused at 138 tok (UNSCORED); held-out off 23/30 vs 23/30."
+    },
+    {
+      "date": "2026-12-18",
+      "model": {
+        "hf_repo": "turboderp/Qwen4-35B-A3B-exl3",
+        "revision": "daa9b5fc3481",
+        "quant": "Qwen4 EXL3 4.17bpw + PLE",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.16.1 (7ae182c)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "TP=2 int8 KV 256K + MTP K3"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Branch 4.17bpw_h5_ng8 (config.json sha256 0c80f3a3b18335ce...). Promoted live 2x B60 seat replacing b-line rc9; 10/10 smoke PASS incl. #170/#203 cut tool-call discard (JSON+SSE), #174 max_tokens clamp (5/7/11), warm cached_tokens (50/68), retrieval 2/2 @3.2K, and 256K rerun on c7776428d (3/3, 256,369 cached all 3 arms, identical output text)."
+    },
+    {
+      "date": "2026-12-18",
+      "model": {
+        "hf_repo": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+        "revision": "f286c77a",
+        "quant": "GLM-5.3-Flash EXL3 2.5bpw",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.16.1 (7ae182c)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "PP=2 128K (MTP off, SoloSpec off)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Promoted profile replacing transient v0.15.0-rc.2 soak (GA v0.15.0 97d89f0d cutover 2026-12-16T22:28Z, then v0.16.1 7ae182c; paused during subsequent benchmarking); #198 Off->Low prompt-render fix verified 10/10 (0 thinking leaks across 3 render checks, 3 outputs, 2 needles @3.2K, tool call)."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+        "revision": "f286c77a",
+        "quant": "GLM-5.3-Flash EXL3 2.5bpw",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.16.1 (7ae182c)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "PP=2 MTP K=2 vs serial (#199)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "With Layer-45 MTP sidecar from zai-org/GLM-5.3-Flash. Greedy divergence on v0.16.1 (7ae182c), controlled Dec 19 run (2 launches each, SoloSpec off): P1 matched (all 94 rounds), P2 differed at char 30, P3 at char 391; --mtp-k 0 matched serial (earlier af54ae12 with MTP+SoloSpec differed on 6/9 prompts)."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "turboderp/Qwen4-35B-A3B-exl3",
+        "revision": "daa9b5fc3481",
+        "quant": "Qwen4 EXL3 4.17bpw (C1) / DSV41 / Muse",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.17.0-rc.1 (32987ef)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "Part A/B/C vs v0.16.1 (C1 Qwen4 / C2 DSV41)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 225.86,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": 1.09,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "18.83 GiB (Part B Muse)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Release-candidate screen (status=OK, 0 guard trips; primary C1 uses Qwen4 4.17bpw_h5_ng8): Part A 4 Muse text comparisons (1x & tp2 t1_io/t2_lock) UNTESTED (missing token data; 1x_vision HIT 0/64 diffs). Part C: C1 Qwen4 flat at 225.86 vs 225.94 t/s (-0.04%, spread_cand 1.09%, 3/3 greedy PASS); C2 DSV41 2.9bpw 5.13 vs 5.14 t/s (24.3% spread, no difference resolved, 3/3 greedy PASS); Part B Muse-Glimmer INT4 B1/B2 PASS (18.83 GiB)."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+        "revision": "f286c77a",
+        "quant": "GLM-5.3-Flash EXL3 2.5bpw (C3) / Muse",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.17.0-rc.1 (32987ef)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "Part A/B/C vs v0.16.1 (C3 GLM-5.3)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 22.59,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": 10.33,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "19.04 GiB (Part B Muse)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Release-candidate screen (status=OK, 0 guard trips; primary C3 uses GLM-5.3 2.5bpw): C3 GLM-5.3 22.59 vs 22.55 t/s (+0.18%, 3/3 greedy PASS, spread_cand 10.33%, spread_base 10.49%, no difference resolved); Part B Muse-Glimmer INT4 B1/B2 PASS (19.04 GiB); Part A p_a1/p_a6 HIT, p_a3 MISS."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "meta-models/Muse-Glimmer-1.5-30B-INT4",
+        "revision": "a40eef9",
+        "quant": "Muse-Glimmer-1.5-30B INT4",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.17.1 (a22781f) vs v0.17.0",
+        "backend": "L0/OpenCL Xe2 (prebuilt pack)",
+        "spec_mode": "1x DFlash-2 K11 prefill determinism (#215)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Assistant: meta-models/Muse-Glimmer-1.5-30B-INT4-assistant@1966a87. 372 responses (0 cached): 231-1119 tok 1/12; 1839 tok 7/12 (open), 10/12 (v0.17.1), 3/12 (close); 9303 tok 12/12 distinct top-1 logprobs (~1e-5 scale, winning top-1 token unchanged across all 372). Not a regression claim vs v0.17.0."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "revision": "69f8b672dd15",
+        "quant": "Cascade-3 Layer 1 XeBit4",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.17.1 (a22781f)",
+        "backend": "CPU RTN (Rust vs PyTorch)",
+        "spec_mode": "CPU quantizer parity (#221)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "unmeasured"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Real Cascade-3 layer-1 weights (1,120 of 713,194,240 bytes differ) hit 1-ULP FP32 summation-order ties between native Rust and PyTorch RTN solvers (identical across 8 and 28 threads within each solver); fixed upstream in v0.18.0 (fb6e3fe0) qualifying docs."
+    },
+    {
+      "date": "2026-12-20",
+      "model": {
+        "hf_repo": "turboderp/Qwen4-35B-A3B-exl3",
+        "revision": "daa9b5fc3481",
+        "quant": "Qwen4 EXL3 4.17bpw + PLE",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "v0.17.1 vs v0.16.1",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "TP=2 int8 KV 256K AABBA"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": 169.57,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CONTROL",
+      "notes": "Branch 4.17bpw_h5_ng8 (config.json sha256 0c80f3a3b18335ce...). NO-GAIN verdict (no prefix cache, 3.0% threshold, 0.38% AABBA noise band, 0.12% A3 drift): B1 -0.3247%, B2 -0.3623%, 0 divergent prompts; median of P1-P4 open means is 169.57 t/s (per-prompt open means: P1 171.39, P2 182.25, P3 166.40, P4 167.76 t/s). Retained v0.16.1 seat."
+    },
+    {
+      "date": "2026-12-20",
+      "model": {
+        "hf_repo": "turboderp/NemoChonk-Nano-95B-A7B-Preview-exl3",
+        "revision": "055d6a47dde6",
+        "quant": "NemoChonk EXL3 3.12bpw (+ Muse #249 arm)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "PR #249 / #249+#232 (e2d53f0e)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "1x TP=1 prefill determinism ABA"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Branch sc_3.12bpw (base mistralai/NemoChonk-Nano-95B-A7B-Preview). Companion Muse arm (meta-models/Muse-Glimmer-1.5-30B-INT4@a40eef9, #249 faa587eb): 1/12 distinct at 1769 & 9329 tok (vs 12/12 main 1af7f45ad). NemoChonk (#249 276196b): 12/12 at 1810 & 3952; merged #249+#232 (e2d53f0e): 1/36 at 1810 & 4/36 (20/10/5/1) at 3952 (logprob range narrowed 0.40->0.089; FIX_INCOMPLETE)."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "turboderp/NemoChonk-Nano-95B-A7B-Preview-exl3",
+        "revision": "055d6a47dde6",
+        "quant": "NemoChonk-Nano-95B EXL3 3.12bpw",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "PR #366 (9e852fcaae) vs 5500a4e86c",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "1x TP=1 RAM stripes (wide vs ordinary)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Branch sc_3.12bpw (base mistralai/NemoChonk-Nano-95B-A7B-Preview). NC366_FIX_CONFIRMED & RESTART_STABLE (84/84 identical per length across 3 launches, merged 2026-12-22T07:15Z). Within #366: wide vs ordinary 17% faster at 16.7K (4.6 vs 5.6s), ~3% slower at 3952; accuracy WIDE_DIFFERS_NOT_SHOWN_WORSE 49/60 vs 48/60 (half-L1 mean 0.02204, max 0.4849; NF-N1 48/60; NF-C 47/60). Vs pre-fix 5500a4e86c: +6.0%/+6.1% slower at 16,678 tok (4626.3 vs 4365.4/4359.4 ms), -1.0%..-1.2% faster at 1810/3952."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8",
+        "revision": "6ed92ca8",
+        "quant": "Muse INT4 + DBlaze-P8 BF16",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "d6f93703838a (Wave 1A / 1A-2 / 1A-S16)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "1x DFlash-2 K=11 (thinking OFF)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_LOSS",
+      "notes": "Target meta-models/Muse-Glimmer-1.5-30B-INT4@a40eef9; drafter shards 0e9ca5cd/86c70cfb (unchanged through ff85d860). Wave 1A (dd1c826c, BF16 vs INT4): P-A2/P-A3 MISS (prose 50.33 vs 57.86 t/s -13.5%, 1.73 vs 1.88 acc/rnd); 1A-2 RETAIN_K11. Wave 1A-S16 (matched BF16 vs stock BF16 on INT4 target): greedy code 305 vs 307 rnds (~49 ms/rnd); BOTH registered preds MISSED: sampled code -11.0% slower (0.8898x, median 82.07 vs 94.62 t/s; INT4 118.90), sampled prose +4.3% paired (1.0434x, median 56.67 vs 56.97 t/s, ratio 0.9947x; INT4 63.63), 0/6 texts matched."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+        "revision": "f286c77a",
+        "quant": "GLM-5.3-Flash EXL3 2.5bpw",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "main (caee1d1e / 9d24756c) vs v0.16.1",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "PP=2 io_uring (#348) + 32K + #395"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "GLM5_HOLD (SLOWDOWN_ONLY_FIRST_LARGE_PROMPT): io_uring cut cold disk reads -42%, but cold-request wall varied 34.3 vs 41.5s (vs 42.1-42.2s v0.16.1) and first-32K prefill regressed ~1.8s (1305.9/1309.9 vs 1410.4/1408.8 t/s). Startup gate rejected --moe-hot-profile for glm5_next (filed #395)."
+    },
+    {
+      "date": "2026-12-22",
+      "model": {
+        "hf_repo": "Mia-AiLab/GLM-5.3-Flash-EXL3-2.5bpw",
+        "revision": "f286c77a",
+        "quant": "GLM-5.3-Flash EXL3 2.5bpw",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "xe-serve",
+        "repo": "SergiioB/xe-serve",
+        "commit_or_version": "main (9d24756c6876)",
+        "backend": "L0/OpenCL Xe2",
+        "spec_mode": "PP=2 4-launch repeat S->M->M->S (#199)"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb70",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B70 32 GB (bmg_g31)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Completed 2026-12-22T10:33Z (6m04s, 0 GPU faults, SoloSpec off, MLA XMX default min_M=1): S1==S2 and M1==M2 produced identical output text within each mode matching caee1d1e55a4, while serial vs MTP K=2 differed 3/3 at zero-based chars 734/115/150 (181/164, 216/147, 248/130). Live #199 comment updated 13:12:47Z."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "none (synthetic microbenchmark)",
+        "revision": "n/a",
+        "quant": "Synthetic MUL_MAT (12 shape/dtype combos; BF16 & F32)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "repo": "ggml-org/llama.cpp",
+        "commit_or_version": "PR #35259 (71220d89) / 9bd3b961",
+        "backend": "SYCL oneDNN (icpx 2026.2)",
+        "spec_mode": "1x GGML_SYCL_DNN_DETERMINISTIC=1"
+      },
+      "hardware": {
+        "id": "linux-arc-2xb60",
+        "os": "Linux x86_64",
+        "gpus": "2x Intel Arc Pro B60 24 GB (bmg_g21)",
+        "driver_or_runtime": "Kernel 7.0.0-43 xe / libze1 1.34.0 / ocloc 26.40.40196.15"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite",
+          "model_throughput"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": null
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Synthetic single-op microbenchmark (oneDNN v3.13.2 c852e73e; no HF weights). 12 shape/dtype combos (only 3 shapes from observed Qwen4 runs, 9 sweep combos): one distinct output per combination across three processes (20 or 100 calls each) with attr (normalized error ~1e-8 per oneDNN#6867); 4/8 split (12-19% slower on 4, <=2% or faster on 8); one BF16 matmul 128x2048x10 sped up 2.3x (0.0869->0.0374 ms, host-synced unpinned clocks, no model throughput gain measured). PR #35259 APPROVED + 24/24 CI green; Intel rjoursler acked retune 2026-12-22."
+    },
+    {
+      "date": "2026-12-16",
+      "model": {
+        "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+        "revision": "unknown",
+        "quant": "Qwen4 NVFP4 (46.18 GB)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Basalt",
+        "repo": "jesdga95/basalt",
+        "commit_or_version": "v0.8.0 (f398fc99) vs v0.7.3",
+        "backend": "CUDA 13.3 sm_120",
+        "spec_mode": "2x peer DFlash-2 (64K)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-b",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / 45 GiB RAM (mixed DIMMs, ECC disabled on one controller; memtester FAIL 2026-12-17)"
+      },
+      "metrics": {
+        "decode_c1_tps": 174.9,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "15140+15396"
+      },
+      "quality": {
+        "golden_passed": 13,
+        "golden_total": 14,
+        "unmeasured": [
+          "code_canonical"
+        ],
+        "retrieval_32k": "3/3",
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PROVISIONAL",
+      "verdict": "CANDIDATE",
+      "notes": "Pack sha256 prefix 40f7b2c0. PROVISIONAL (host failed memtester 16G 2 on 2026-12-17: 131 FAILURE records; hard-excluded thereafter). Client C1 174.9 vs 163.0/162.8 t/s (+7.4%), engine 174.1 vs 162.2/162.1; P3 adoption rule missed (ctl2 codeword 7/8 refusal; replay 0/15 miss each)."
+    },
+    {
+      "date": "2026-12-17",
+      "model": {
+        "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+        "revision": "unknown",
+        "quant": "Qwen4 NVFP4 (46.18 GB)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Basalt",
+        "repo": "jesdga95/basalt",
+        "commit_or_version": "v0.8.0 (f398fc99)",
+        "backend": "CUDA 13.3 sm_120",
+        "spec_mode": "2x peer DFlash-2 (64K low-effort & 128K ladder)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-b",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / 45 GiB RAM (mixed DIMMs, ECC disabled on one controller; memtester FAIL 2026-12-17)"
+      },
+      "metrics": {
+        "decode_c1_tps": 144.4,
+        "decode_min_tps": 137.8,
+        "decode_max_tps": 146.9,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "15162+15396"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": "3/3",
+        "thinking_state": "on_default"
+      },
+      "gate_status": "PROVISIONAL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Pack sha256 prefix 40f7b2c0. PROVISIONAL (host failed memtester 16G 2 on 2026-12-17; hard-excluded thereafter). 64K low-effort n=1: Pi 8/8 & 10/10 joint (4/10 at-depth), omp 8/8 & 8/10. 128K r2 (107.7K): A1 8/8 x3 (15.4-15.7s), A2 3-rep medians 137.8/144.4/146.9 t/s (9/10 rep3), T1 FACT 2/3 each (pi 8,8,6; omp 8,6,8), joint pi 9/3/5 & omp 3/8/4, pilot-omp-0 0/8."
+    },
+    {
+      "date": "2026-12-16",
+      "model": {
+        "hf_repo": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-16GB",
+        "revision": "6866645ee4",
+        "quant": "Qwen4 EXL3-v2-16GB (655K prompt)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "ExLlamaV3",
+        "repo": "turboderp-org/exllamav3",
+        "commit_or_version": "v1.7.4 vs dev aa9c430efe",
+        "backend": "CUDA 13.3 / Triton 3.6.0",
+        "spec_mode": "2x QSA union prefill (#781)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-a",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": null
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Confirmed 524,288->528,384 bitmap-cap cliff (9/10 preds HIT; all 9,580 dispatches matched 64 MiB rule). EXL3_PREFILL_SUB_CHUNK=2048 kept union path: 6.80-6.82x post-cliff, 0.908x pre-cliff, 0.431-0.432x total wall (64/64 IDs match, max logit diff 2.17). Dev aa9c430efe removed cliff at defaults (349.9/350.0s, 0 rows fallback)."
+    },
+    {
+      "date": "2026-12-17",
+      "model": {
+        "hf_repo": "Mia-AiLab/Qwen4-35B-A3B-EXL3-v2-16GB",
+        "revision": "6866645ee4",
+        "quant": "Qwen4 EXL3-v2-16GB",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "ExLlamaV3",
+        "repo": "turboderp-org/exllamav3",
+        "commit_or_version": "v1.7.3 (GPU0)",
+        "backend": "CUDA 13.3 sm_120",
+        "spec_mode": "1x GPU0 128K context ladder (Stage 1)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-a",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 135.4,
+        "decode_min_tps": 131.0,
+        "decode_max_tps": 138.0,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "on_default"
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Stage 1 baseline (clean ECC, 0 CE/0 UE, NRestarts=0; P-NV1 archived post/ UNRESOLVED): A1/A2 9/9 PASS VERIFIED_COLD (107K, 9-rep range 131.0-138.0 t/s, med 135.4). T1 default-tools INCOMPLETE (1 valid pair: r3 pi & omp 8/8 FACT, 8/10 joint miss; r1 pi <=8/10 HALT; r3 pi rep2 score finish=length HALT)."
+    },
+    {
+      "date": "2026-12-18",
+      "model": {
+        "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "unknown",
+        "quant": "Qwen4 trunk40-UD-IQ4_XS",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Strata",
+        "repo": "Niko1221/Strata",
+        "commit_or_version": "v0.2.30 (0.1.79)",
+        "backend": "CUDA 12.8 sm_86",
+        "spec_mode": "2x lookup 64K context ladder (Stage 1)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x3060",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 3060 12 GB (sm_86, PCIe 3.0 x16)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 87.0,
+        "decode_min_tps": 85.3,
+        "decode_max_tps": 87.8,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "on_default"
+      },
+      "gate_status": "UNRESOLVED",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Local pack sha256 prefix 2d1d1cd5. Stage 1 baseline (clean ECC, 0 CE/0 UE, NRestarts=0): A1 8/8 & A2 10/10 x3 (3-rep medians 85.3/87.0/87.8 t/s, cold UNRESOLVED because Strata omits pp_cached). T1 default-tools INCOMPLETE (0 pairs: pi rep1 8/8 FACT, 1/10 joint; omp rep1 follow5 finish=length HALT; r1 halted on 7-probe burst)."
+    },
+    {
+      "date": "2026-12-18",
+      "model": {
+        "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "unknown",
+        "quant": "Qwen4 UD-IQ4_XS (+1207 MTP)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "repo": "ggml-org/llama.cpp",
+        "commit_or_version": "b13171 (88405c1af)",
+        "backend": "CUDA 13.3 (sm_86+sm_120)",
+        "spec_mode": "2x 64K context ladder (default-tools & --no-tools)"
+      },
+      "hardware": {
+        "id": "linux-nv-1x3060-1x5060ti",
+        "os": "Linux x86_64",
+        "gpus": "1x RTX 3060 12 GB (sm_86) + 1x RTX 5060 Ti 16 GB (sm_120)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (62 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 90.0,
+        "decode_min_tps": 88.0,
+        "decode_max_tps": 90.9,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "on_default"
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Local grafted pack sha256 prefix 9ac1d6d2. Stage 1 baseline (clean ECC, 0 CE/0 UE): A1/A2 6/6 PASS VERIFIED_COLD (46.8K, 6-rep range 88.0-90.9 t/s, med 90.0). T1 default-tools r3 0 pairs (pi UNRESOLVED kit fault, omp follow2 HALT). Separate --no-tools r5: Pi 3/3 PASS (8/8 FACT, joint 9/7/6, 6/30 at-depth); omp 1 PASS (6/10), 1 RESP-BODY-INVALID nudge, 1 HALT compaction cap."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+        "revision": "unknown",
+        "quant": "Qwen4 NVFP4 (46.18 GB)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Basalt",
+        "repo": "jesdga95/basalt",
+        "commit_or_version": "v0.9.0 (7fc79fd3)",
+        "backend": "CUDA 13.3 sm_120",
+        "spec_mode": "2x peer DFlash-2 (Arm 2 --adapt-every 0 vs 1)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-a",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 140.6,
+        "decode_min_tps": 140.6,
+        "decode_max_tps": 140.6,
+        "decode_spread_pct": 0.0,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "NET_LOSS",
+      "notes": "Pack sha256 prefix 40f7b2c0. Moved from 2x ExLlamaV3 v1.7.3 seats (123.6/144.9 t/s) to Basalt v0.9.0. Primary P-S2-3 (long_prose/p2_warm): candidate Arm B (--adapt-every 0) B1=140.6, B2=140.6 (mean 140.60, spread 0.0%) vs control Arm A (--adapt-every 1) A1=150.8, A2=150.5 (mean 150.65, res_pct 0.20%) \u2014 -6.67% SLOWER (paired -6.76%/-6.58%, MISS; p1_cold -4.41%; code_shift A trunc 1024 vs B stop 1008). Whole-setting effect (11.96 vs 12.59 GiB RAM, 8870 vs 8869 peer copies); matched-width shared verify fell -2.5..-3.0% on code_shift (0.0 vs 1142.5/411.8 MiB DMA). Held locally (diff regime vs #3255)."
+    },
+    {
+      "date": "2026-12-19",
+      "model": {
+        "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+        "revision": "unknown",
+        "quant": "Qwen4 NVFP4 (46.18 GB)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Basalt",
+        "repo": "jesdga95/basalt",
+        "commit_or_version": "v0.9.0 (7fc79fd3) vs v0.8.0",
+        "backend": "CUDA 13.3 sm_120",
+        "spec_mode": "2x peer DFlash-2 (Arms 1 & 3: 128K & 256K)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x5060ti-a",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 5060 Ti 16 GB (sm_120, PCIe 3.0 x8)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 141.3,
+        "decode_min_tps": 140.3,
+        "decode_max_tps": 141.8,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Pack sha256 prefix 40f7b2c0. Numeric fields report arm13-v090-128k 3-rep A2 medians (141.3/140.3/141.8 t/s, median 141.3). Arm 1 P-S2-2 (128K A2 ABA vs v0.8.0 142.00): -0.49%, BELOW RES (res_pct 6.69%); 9/9 @128K PASS on registered rule (extra invented FACT labels not penalized). Arm 3 P-S2-4 (256K ~231K, 132.8-143.1 t/s): MISS (rep1 A1 4/8 label confusion, rep2 A2 9/10, rep3 8/8 & 10/10, 0 reuse breaks). Validated & seated at 128K only."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "revision": "unknown",
+        "quant": "Muse INT4-Q4_K + DBlaze-P8 (Q8_0/BF16)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "llama.cpp",
+        "repo": "ggml-org/llama.cpp",
+        "commit_or_version": "b13559 (6a72ead811)",
+        "backend": "CUDA 13.3 (sm_86+sm_120)",
+        "spec_mode": "2x layer-split DFlash-2 (Wave 1B, Q8_0/BF16)"
+      },
+      "hardware": {
+        "id": "linux-nv-1x3060-1x5060ti",
+        "os": "Linux x86_64",
+        "gpus": "1x RTX 3060 12 GB (sm_86) + 1x RTX 5060 Ti 16 GB (sm_120)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13.3 (62 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": "8497+11154 (Q8_0)"
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "on_default"
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Base GGUF sha256 prefix ded20b3b; drafters nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8 Q8_0 (42ea1d2d) & BF16 (1be771c6) vs ggml-org stock (b261158b/6b908d77). 3 seeds x 2 identical launches, thinking ON low, plain ~23.7 t/s: 1.61-2.38x over plain (Q8_0 ~9-11% faster than BF16). Unpooled medians vs stock: Q8_0 prose +0.97% (41.96 vs 41.52)/code +0.62% (56.35 vs 54.96), BF16 prose +1.40% (38.21 vs 37.97)/code -1.41% paired (50.70 vs 50.04, 0.9859x); acc -0.72%..+2.13%; 8/9 Q8_0 & 9/9 BF16 identical text. Missed registered thresholds."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "unknown",
+        "quant": "Qwen4 trunk40-UD-IQ4_XS",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Strata",
+        "repo": "Niko1221/Strata",
+        "commit_or_version": "v0.2.37 (0.1.89) pure",
+        "backend": "CUDA 13 sm_86",
+        "spec_mode": "2x lookup only (vs v0.2.30)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x3060",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 3060 12 GB (sm_86, PCIe 3.0 x16)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 88.87,
+        "decode_min_tps": 88.82,
+        "decode_max_tps": 88.91,
+        "decode_spread_pct": 0.11,
+        "prefill_4k_tps": 2446.1,
+        "prefill_32k_tps": 4634.2,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": 13,
+        "golden_total": 14,
+        "unmeasured": [
+          "code_canonical"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "CANDIDATE",
+      "notes": "Local pack sha256 prefix 2d1d1cd5. Bracketed A1/B1a/B1b/A2 vs v0.2.30 (89.98/89.75 cli, 3702.5/3711.8 pp32k): pure v0.2.37 without drafter decoded ~1.1% SLOWER (88.91/88.82 cli, mean 88.87, repeat spread 0.11%), while prefill jumped +18.2% at 4K (2444.1/2448.1), +25.0% at 32K (4634.1/4634.3), and +24.7% at 58K (4697.8/4685.0); retrieval 3/3 @58K. Control spread 0.28% dec."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "unknown",
+        "quant": "Qwen4 trunk40-UD-IQ4_XS + DF2 selq4",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Strata",
+        "repo": "Niko1221/Strata",
+        "commit_or_version": "v0.2.37 (0.1.89) + DFlash 2 selq4",
+        "backend": "CUDA 13 sm_86",
+        "spec_mode": "2x DFlash 2 selq4 (kept profile 0e000175)"
+      },
+      "hardware": {
+        "id": "linux-nv-2x3060",
+        "os": "Linux x86_64",
+        "gpus": "2x NVIDIA RTX 3060 12 GB (sm_86, PCIe 3.0 x16)",
+        "driver_or_runtime": "Kernel 6.8.0-151 / Driver 595.112.07 / CUDA 13 (93 GiB ECC)"
+      },
+      "metrics": {
+        "decode_c1_tps": 131.32,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": 2426.9,
+        "prefill_32k_tps": 4629.7,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": 13,
+        "golden_total": 14,
+        "unmeasured": [
+          "code_canonical"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Local pack sha256 prefix 2d1d1cd5. Decode jump from ~90 to 131.58 t/s bracketed (control spread 0.28%; MTP q4_0 gave 123.61 t/s) comes from adding DFlash 2 selq4. Kept verify: 131.32 cli / 131.20 eng, pp4k 2426.9, pp32k 4629.7, pp58k 4688.6 (58K decode 27-39 tok not sustained decode), retrieval 3/3 @58K, r1audit 3/3 0.0%, two-order repeatability 8/10 raw (10/10 ignoring random tool_call.id). Live seat upgraded."
+    },
+    {
+      "date": "2026-12-17",
+      "model": {
+        "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
+        "revision": "unknown",
+        "quant": "EXL3 2.92bpw mul1 + Engram",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "TensorFold",
+        "repo": "ashhart/TensorFold",
+        "commit_or_version": "DSV41 v1.4.2 (e3eaf5b)",
+        "backend": "CUDA 13.3 sm_121 + CX7 RoCE",
+        "spec_mode": "TP=2 DSpark + VISION=1 + SESSION_SLOTS=1"
+      },
+      "hardware": {
+        "id": "linux-arm64-2xgb10",
+        "os": "Linux aarch64 (DGX OS 7.2.3)",
+        "gpus": "2x NVIDIA DGX Spark GB10 (sm_121, 121.7 GiB unified/node)",
+        "driver_or_runtime": "Driver 580.178.04 / CUDA 13.3 / CX7 RoCE v2"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "FP8 Engram from deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349. Promoted live seat (image 9164d1574c80). Host unified MemAvailable 3.26-4.59 GiB across nodes (not discrete VRAM). Retrieval 8/8 suite (up to 38.9K). Verified #169 image-first cache & #222 repeated-image cache (99.3-99.96% cached at 2.1K-16.7K), surfaced #265 pre-image swap cached=0 regression (fixed upstream v1.5.1)."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
+        "revision": "unknown",
+        "quant": "EXL3 2.92bpw mul1 + Engram",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "TensorFold",
+        "repo": "ashhart/TensorFold",
+        "commit_or_version": "DSV41 v1.5.2 (f8a36308)",
+        "backend": "CUDA 13.3 sm_121 + CX7 RoCE",
+        "spec_mode": "TP=2 Step 1B trial (Attempts 5 & 6)"
+      },
+      "hardware": {
+        "id": "linux-arm64-2xgb10",
+        "os": "Linux aarch64 (DGX OS 7.2.3)",
+        "gpus": "2x NVIDIA DGX Spark GB10 (sm_121, 121.7 GiB unified/node)",
+        "driver_or_runtime": "Driver 580.178.04 / CUDA 13.3 / CX7 RoCE v2"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": 13,
+        "golden_total": 14,
+        "unmeasured": [
+          "code_canonical"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": "off_verified"
+      },
+      "gate_status": "FAIL",
+      "verdict": "DIAGNOSTIC",
+      "notes": "FP8 Engram from deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349. Attempt 5 (image b13cbf2a77e4): raw G1-G5 PASS (8/8 needle suite up to 38.9K, 16/16 llm-eval, 13/13+1 golden, 22/22 vision order, #265 PASS; host unified MemAvailable min 6.01 GiB head / 7.00 GiB worker), rolled back on scorer r_vorder dict bug (NOKEEP). Attempt 6 hit head memguard kill (host unified MemAvailable 2,399 MiB < 2.5 GiB floor). Cleanly parked on v1.4.2."
+    },
+    {
+      "date": "2026-12-21",
+      "model": {
+        "hf_repo": "none (source/unit audit)",
+        "revision": "n/a",
+        "quant": "Source-only scripted engine + Zig tests (no model weights)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "TensorFold",
+        "repo": "ashhart/TensorFold",
+        "commit_or_version": "DSV41 v1.5.2 (f8a36308) / TF 83b5b7f1",
+        "backend": "CPU scripted engine + Zig tests",
+        "spec_mode": "Zero-GPU source/unit audit (#296)"
+      },
+      "hardware": {
+        "id": "macos-arm64-cpu",
+        "os": "macOS arm64",
+        "gpus": "None (CPU-only static audit and unit-test host)",
+        "driver_or_runtime": "clang++ / Python 3.14.9 / Zig test harness"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite",
+          "gpu_runtime"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": null
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Patches through 0118 (no model weights loaded). Reproduced raw DSML text exposure when tool_choice='none' or unoffered invoke name (patch 0114 retains tools for rendering while reply parser sees empty list). PRs #301 and #308 followed (#308: patch 0119, its author reports 2,784/2,810 CPU tests passing)."
+    },
+    {
+      "date": "2026-12-20",
+      "model": {
+        "hf_repo": "none (source-only audit)",
+        "revision": "n/a",
+        "quant": "Static C++ source audit (no model weights)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "Basalt",
+        "repo": "jesdga95/basalt",
+        "commit_or_version": "main (245cb951) / #3637 / #3644",
+        "backend": "Static C++ source audit",
+        "spec_mode": "Zero-GPU source audit (#3597 / #3644)"
+      },
+      "hardware": {
+        "id": "macos-arm64-cpu",
+        "os": "macOS arm64",
+        "gpus": "None (CPU-only static audit and unit-test host)",
+        "driver_or_runtime": "clang++ / Python 3.14.9 / Zig test harness"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite",
+          "gpu_runtime"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": null
+      },
+      "gate_status": "PASS",
+      "verdict": "DIAGNOSTIC",
+      "notes": "Static C++ audit only (no model weights loaded). Localized #3597 split-mode candidate tree verification to batch_draft.cpp L76/L117/L142 (superseded by #3637 merge 386cf02cf7); flagged clean-merge silent no-op hazard with open PR #3644."
+    },
+    {
+      "date": "2026-12-22",
+      "model": {
+        "hf_repo": "none (protocol/unit audit)",
+        "revision": "n/a",
+        "quant": "Pytest (203 tests) + live TCP-proxy check (no model weights)",
+        "size_bytes": null,
+        "sha256": null
+      },
+      "engine": {
+        "name": "hermes-agent",
+        "repo": "NousResearch/hermes-agent",
+        "commit_or_version": "PR #173701 (5483d5421b)",
+        "backend": "Python 3.14.9 / TCP proxy",
+        "spec_mode": "Zero-GPU pytest + live TCP-proxy check"
+      },
+      "hardware": {
+        "id": "macos-arm64-cpu",
+        "os": "macOS arm64",
+        "gpus": "None (CPU-only static audit and unit-test host)",
+        "driver_or_runtime": "clang++ / Python 3.14.9 / Zig test harness"
+      },
+      "metrics": {
+        "decode_c1_tps": null,
+        "decode_min_tps": null,
+        "decode_max_tps": null,
+        "decode_spread_pct": null,
+        "prefill_4k_tps": null,
+        "prefill_32k_tps": null,
+        "long_decode_32k_tps": null,
+        "vram_mib": null
+      },
+      "quality": {
+        "golden_passed": null,
+        "golden_total": null,
+        "unmeasured": [
+          "golden_suite",
+          "gpu_runtime"
+        ],
+        "retrieval_32k": null,
+        "thinking_state": null
+      },
+      "gate_status": "PASS",
+      "verdict": "NET_WIN",
+      "notes": "Protocol/unit verification only (no model weights loaded). All 203/203 Buzz unit tests passed on macOS Python 3.14.9 incl. review-finding tests (prompt dispatch during pending ping, clean pong-waiter cancellation), plus live TCP-proxy socket verification."
+    }
+  ],
+  "upstream_contributions": [
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#158",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/158#issuecomment-7737343954",
+      "summary": "Dual GB10 TP2 RoCE / head-memory headroom observation during 1214 validation",
+      "status": "Closed (2026-12-16)",
+      "target_author": "marcusau2",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#160",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/160#issuecomment-7737341626",
+      "summary": "R4 exactness datum: drafts-off 31/31 matched reporter & repeat==len, 15/26 drafted!=undrafted, solo!=conc persists",
+      "status": "Open",
+      "target_author": "darrenwilliams-nebula",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#162",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/162#issuecomment-7737342366",
+      "summary": "SESSION_SLOTS=1 cold-diff attribution on PARALLEL=4",
+      "status": "Closed (2026-12-15)",
+      "target_author": "jsfs11",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#165",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/165#issuecomment-7737343222",
+      "summary": "patches-upstream/0001 apply-status datum on TF_REF 83b5b7f1",
+      "status": "Closed (2026-12-15)",
+      "target_author": "byajian",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#168",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/168#issuecomment-7749236794",
+      "summary": "Prompt-cache mark-resumption behavior under tail divergence",
+      "status": "Closed (2026-12-16)",
+      "target_author": "Jenpo",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comments x2 (2 actions)",
+      "actions": 2,
+      "ref": "#169",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/169#issuecomment-7806602061",
+      "summary": "Initial image-cache datum (#7749237207) plus v1.4.2 e3eaf5b image-first & short-prefix follow-up (#7806602061)",
+      "status": "Closed (2026-12-15)",
+      "target_author": "NiloLemos",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#173",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/173#issuecomment-7749236375",
+      "summary": "Overlapping-stream begin_of_sentence datum on 1214",
+      "status": "Closed (2026-12-16)",
+      "target_author": "kristianstout",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#222",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/222#issuecomment-7806601401",
+      "summary": "v1.4.2 default PREFILL_PIECES=1 verification: 99.3-99.96% cached on repeated image requests at 2.1K-16.7K",
+      "status": "Closed (2026-12-17)",
+      "target_author": "cemadak",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Issue Filed (1 action)",
+      "actions": 1,
+      "ref": "#265",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/265",
+      "summary": "Pre-image text prefix cache drops to cached=0 on image swap (live v1.4.2, offline v1.4.5 repro)",
+      "status": "Closed (2026-12-19, fixed in v1.5.1)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#296",
+      "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/issues/296#issuecomment-7906964106",
+      "summary": "Zero-GPU source/scripted audit reproducing raw DSML under tool_choice=none & unoffered invoke; PRs #301 and #308 followed",
+      "status": "Open",
+      "target_author": "lilianmoraru",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Issue Filed + Comments x2 + Close (4 actions)",
+      "actions": 4,
+      "ref": "#174",
+      "url": "https://github.com/SergiioB/xe-serve/issues/174",
+      "summary": "Native 2x B60 DSV41 2.9bpw + Qwen4 EXL3 4.17 benchmarks, 256K follow-up (#7776113917), and fixed rerun (#7859055103)",
+      "status": "Closed (2026-12-19)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "PR Opened & Merged (1 action)",
+      "actions": 1,
+      "ref": "#189",
+      "url": "https://github.com/SergiioB/xe-serve/pull/189",
+      "summary": "fix(qwen4): commit speculative verify spans only up to accepted EOS (#174)",
+      "status": "Merged (2026-12-18)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Issue Filed + Comment (2 actions)",
+      "actions": 2,
+      "ref": "#198",
+      "url": "https://github.com/SergiioB/xe-serve/issues/198",
+      "summary": "glm5_next thinking-off always rendered Reasoning Effort: Max; Off->Low branch fix verified 10/10 (#7846743127)",
+      "status": "Closed (2026-12-18)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Issue Filed + Comments x2 (3 actions)",
+      "actions": 3,
+      "ref": "#199",
+      "url": "https://github.com/SergiioB/xe-serve/issues/199",
+      "summary": "GLM-5.3 MTP vs serial divergence: v0.16.1 follow-up (#7858932750) & caee1d1e/9d24756c 4-launch repeat (#7946854936, updated 13:12:47Z)",
+      "status": "Open",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "PR Opened & Merged (1 action)",
+      "actions": 1,
+      "ref": "#203",
+      "url": "https://github.com/SergiioB/xe-serve/pull/203",
+      "summary": "fix(http): keep truncated Qwen tool calls out of visible content (#170)",
+      "status": "Merged (2026-12-18, 47c2dd0a0cdd)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#215",
+      "url": "https://github.com/SergiioB/xe-serve/issues/215#issuecomment-7877416943",
+      "summary": "2x B60 v0.17.0 vs v0.17.1 Muse prefill non-determinism bracket (372 responses, 12/12 distinct at 9,303 tok)",
+      "status": "Closed (2026-12-21, fixed by #249)",
+      "target_author": "vogeligor-oss",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Issue Filed (1 action)",
+      "actions": 1,
+      "ref": "#221",
+      "url": "https://github.com/SergiioB/xe-serve/issues/221",
+      "summary": "Cascade-3 layer 1 native Rust vs PyTorch RTN solver 1-ULP XeBit4 byte difference (v0.17.1)",
+      "status": "Closed (2026-12-20, fixed in v0.18.0 fb6e3fe0)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Comments x3 (3 actions)",
+      "actions": 3,
+      "ref": "#249",
+      "url": "https://github.com/SergiioB/xe-serve/pull/249#issuecomment-7917519372",
+      "summary": "Muse faa587eb confirmation (#7890697888), NemoChonk 276196b follow-up (#7894808458), & #249+#232 combined ABA (#7917519372)",
+      "status": "Merged (2026-12-21)",
+      "target_author": "vogeligor-oss",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "SergiioB/xe-serve",
+      "type": "Issue Filed (1 action)",
+      "actions": 1,
+      "ref": "#395",
+      "url": "https://github.com/SergiioB/xe-serve/issues/395",
+      "summary": "GLM-5.3 rejects --moe-hot-profile / XE_MOE_HOT_PROFILE at main.cpp:11533 before XEH1 init (main 9d24756c6876)",
+      "status": "Open",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "ggml-org/llama.cpp",
+      "type": "Comments x2 (2 actions)",
+      "actions": 2,
+      "ref": "#33941",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/33941#issuecomment-7845531221",
+      "summary": "Standalone mulmat_repro.cpp (#7761901979) and deterministic-attr vs oneDNN-off trade data (#7845531221)",
+      "status": "Open",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "ggml-org/llama.cpp",
+      "type": "PR Opened (1 action)",
+      "actions": 1,
+      "ref": "#35259",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35259",
+      "summary": "sycl: add opt-in GGML_SYCL_DNN_DETERMINISTIC to request oneDNN deterministic matmul (71220d89)",
+      "status": "Open (APPROVED by arthw, 24/24 CI green)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "uxlfoundation/oneDNN",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#6867",
+      "url": "https://github.com/uxlfoundation/oneDNN/issues/6867#issuecomment-7859699455",
+      "summary": "Verbose 12 shape/dtype combo sweep on 1x B60 (4/8 split; 2.3x on 128x2048x10 BF16 matmul); rjoursler retune ack 2026-12-22",
+      "status": "Open",
+      "target_author": "arthw",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "turboderp-org/exllamav3",
+      "type": "Comments x2 (2 actions)",
+      "actions": 2,
+      "ref": "#781",
+      "url": "https://github.com/turboderp-org/exllamav3/issues/781#issuecomment-7788938325",
+      "summary": "655K bitmap-cliff ABBA + SUB_CHUNK=2048 workaround (#7780686178) & dev aa9c430efe verification (#7788938325)",
+      "status": "Open",
+      "target_author": "tronx2100",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "jesdga95/basalt",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#3644",
+      "url": "https://github.com/jesdga95/basalt/pull/3644#issuecomment-7889151260",
+      "summary": "Flagged #3637/#3644 clean-merge silent no-op hazard on split-mode tree verification guards",
+      "status": "Open (DIRTY, rebase needed)",
+      "target_author": "ParachutePeople",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "Niko1221/Strata",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#7150",
+      "url": "https://github.com/Niko1221/Strata/issues/7150#issuecomment-7761936204",
+      "summary": "Follow-up field note on dual Arc Pro B70 SYCL issue",
+      "status": "Closed (2026-11-30)",
+      "target_author": "jds1-ai",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "NousResearch/hermes-agent",
+      "type": "Comment (1 action)",
+      "actions": 1,
+      "ref": "#173701",
+      "url": "https://github.com/NousResearch/hermes-agent/pull/173701#issuecomment-7933740425",
+      "summary": "Retested 5483d5421b on macOS Python 3.14.9: 203/203 Buzz unit tests pass + live TCP-proxy verification",
+      "status": "Open",
+      "target_author": "mrkizildag",
+      "posted_by": "jds1-ai"
+    },
+    {
+      "project": "huggingface:nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8",
+      "type": "HF Discussion Post (Wave 1B + 1A)",
+      "actions": 0,
+      "ref": "Discussion #1 (post 1)",
+      "url": "https://huggingface.co/nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8/discussions/1#6b288d2eb7f75b4ea7602710",
+      "summary": "Community llama.cpp matched Q8_0/BF16 benchmark + xe-serve Wave 1A BF16-vs-INT4 note (2026-12-21T02:21Z)",
+      "status": "Open (answered by nxtlvltech)",
+      "target_author": "aisysit",
+      "posted_by": "aisysit"
+    },
+    {
+      "project": "huggingface:nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8",
+      "type": "HF Discussion Reply (Wave 1A-S16)",
+      "actions": 0,
+      "ref": "Discussion #1 (reply 2)",
+      "url": "https://huggingface.co/nxtlvltech/Muse-Glimmer-1.5-30B-B-Line-DBlaze-P8/discussions/1#6b2979eb0aa1d00352e179ef",
+      "summary": "Matched BF16 vs stock BF16 on 1x B70 xe-serve: 305 vs 307 greedy code rnds, sampled code -11.0%, prose +4.3% paired (2026-12-21T19:11Z)",
+      "status": "Open (answered by nxtlvltech 23:17Z)",
+      "target_author": "aisysit",
+      "posted_by": "aisysit"
+    },
+    {
+      "project": "jesdga95/basalt",
+      "type": "Held Local Audit",
+      "actions": 0,
+      "ref": "#3255",
+      "url": "https://github.com/jesdga95/basalt/issues/3255",
+      "summary": "Different-regime peer ABBA on PCIe 3.0 x8 (dflash2 110-126K): --adapt-every 0 was -6.67% slower decode; held locally (not posted)",
+      "status": "Held locally",
+      "target_author": null,
+      "posted_by": null
+    },
+    {
+      "project": "nxtlvlyt/b-line",
+      "type": "Held Local Audit",
+      "actions": 0,
+      "ref": "#59",
+      "url": "https://github.com/nxtlvlyt/b-line/issues/59",
+      "summary": "Localized tool-result image HTTP 400 to src/text/chat/request.cpp:361 unconditional msg.parts.assign; held locally (not posted)",
+      "status": "Held locally",
+      "target_author": null,
+      "posted_by": null
+    }
+  ],
+  "prior_window_resolutions": [
+    {
+      "project": "SergiioB/xe-serve",
+      "ref": "#170",
+      "url": "https://github.com/SergiioB/xe-serve/issues/170",
+      "status": "Closed completed (2026-12-18, fixed by PR #203)"
+    },
+    {
+      "project": "nxtlvlyt/b-line",
+      "ref": "#6",
+      "url": "https://github.com/nxtlvlyt/b-line/issues/6",
+      "status": "Closed completed (2026-12-20)"
+    },
+    {
+      "project": "Niko1221/Strata",
+      "ref": "#10519",
+      "url": "https://github.com/Niko1221/Strata/issues/10519",
+      "status": "Closed completed (2026-12-20)"
+    },
+    {
+      "project": "jesdga95/basalt",
+      "ref": "#1646",
+      "url": "https://github.com/jesdga95/basalt/issues/1646",
+      "status": "Closed completed (2026-12-21)"
+    },
+    {
+      "project": "hesreallyhim/awesome-claude-code",
+      "ref": "#2168",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code/issues/2168",
+      "status": "Closed completed (2026-12-22, provenance-handoff)"
+    }
+  ],
+  "prior_report_caveats": [
+    {
+      "prior_report": "Lab-report-2026-12-15",
+      "row_date": "2026-12-13",
+      "hardware_id": "linux-nv-2x5060ti-b",
+      "engine_pin": "Basalt v0.7.3 (fc721dec)",
+      "reported_decode_c1_tps": 164.2,
+      "prior_gate_status": "PASS",
+      "revised_gate_status": "PROVISIONAL",
+      "reason": "On 2026-12-17, memtester 16G 2 failed within ~90 s on this mixed-DIMM host (ECC disabled on one memory controller) (131 FAILURE records: 1 Stuck Address warning + 130 comparison failures across 52 distinct offsets; 117 touching byte 4, 103 single-bit flips, top XORs 0x8000000000 x58 and 0x1000000000 x38; initial grep undercounted 128). There is no evidence the 2026-12-13 164.2 t/s run was corrupted, but both it and subsequent 2026-12-16/17 runs on linux-nv-2x5060ti-b are marked PROVISIONAL, and the host was hard-excluded from scored benchmarking thereafter."
+    }
+  ]
+}
