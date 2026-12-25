@@ -10,12 +10,25 @@ Public shared lab notes and reproducible coverage reports (naming convention: `L
 
 Every benchmark row and technical claim published in this repository adheres to the following minimum bar:
 
-1. **Pinned Provenance**: Exact inference engine repository, commit SHA or release tag, compile/runtime flags, and Hugging Face weight repository revision SHA (plus full or prefix file `sha256` checksums where locally hashed).
+1. **Pinned Provenance**: Exact inference engine repository, commit SHA or release tag, compile/runtime flags, and the revision SHA of the listed Hugging Face weight repository (`n/a` on the 4 receipts that loaded no model), plus full or prefix file `sha256` checksums where locally hashed. As first published, 12 of the 29 model runs listed this revision as `unknown`; see [Corrections](#corrections).
 2. **Cold vs. Warm Separation**: First-run cold loads and warm steady-state medians are reported separately; discarded warm-up passes and interleaved ABBA/ABA/mirrored run orders are documented explicitly.
 3. **Distribution & Instrument Separation**: Single-stream (`c=1`) decode numbers report medians across `n` repetitions with observed min–max bounds where captured, engine-reported timing is kept distinct from client streaming wall rate, and differing prompt suites or drafter precisions are never pooled.
 4. **Explicit Units**: Memory footprints specify `GiB` (base-2) vs. `GB` (base-10) unambiguously.
 5. **Paired Quality, Thinking State & Retrieval Gates**: Throughput numbers are never detached from correctness. Every candidate serving configuration pairs golden/retrieval checks (`N/M applicable`, naming `code_canonical` unmeasured on Linux hosts without `bubblewrap`), long-context needle probes, and verified `thinking_state` (`off_verified` / `on_default` / `unmeasured`).
 6. **First-Class Caveats, Missed Predictions & Incomplete Runs**: Memory-test failures, prior-report caveats (`PROVISIONAL`), missed registered predictions, incomplete agent runs, and parked upgrades are logged directly alongside passing runs. Auxiliary prep, prestage, replay, and aborted directories are excluded from the scored run count.
+
+## Corrections
+
+**Correction (2026-12-25).** As first published, 12 of the 29 model runs in `receipts.json` listed `model.revision` as `unknown`, although the README said every row had a revision SHA. All 12 are now filled in from local download records and file hashes. No benchmark number, gate or verdict changed.
+
+| Receipts (order in `receipts.json`) | Weights repository | Revision added | How it was confirmed |
+|---|---|---|---|
+| 1 | `Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw` | `8aa45ea4118e` | `sha256` of all 64 local files matches the files at this commit |
+| 29, 30 | `Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw` | `8aa45ea4118e` | Download record lists this commit for all 64 files |
+| 18, 19, 24, 25 | `jesdga/Qwen4-35B-A3B-Basalt` | `5ce31031dfdb` | Commit pinned in the test plan before download; pack `sha256` `40f7b2c0` matches |
+| 23 | `unsloth/Qwen4-35B-A3B-GGUF` | `3260a77d6f04` | Shard 1 was updated locally with the repository's MTP script; the result (`sha256` `9ac1d6d2`) is identical to the file at this commit |
+| 22, 27, 28 | `unsloth/Qwen4-35B-A3B-GGUF` | `3260a77d6f04` | The loaded `trunk40` file (`sha256` `2d1d1cd5`) was split locally from that same shard 1 and is not on Hugging Face itself |
+| 26 | `meta-models/Muse-Glimmer-1.5-30B-GGUF` | `916bf4e6737f` | Newest commit when downloaded on 2026-12-20; `sha256` `ded20b3b` matches |
 
 ## Sanitized Hardware Testbed Matrix
 

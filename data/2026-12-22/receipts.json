@@ -7,7 +7,7 @@
       "date": "2026-12-16",
       "model": {
         "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
-        "revision": "unknown",
+        "revision": "8aa45ea4118e",
         "quant": "DSV41 EXL3 2.9bpw + FP8 Engram",
         "size_bytes": null,
         "sha256": null
@@ -773,7 +773,7 @@
       "date": "2026-12-16",
       "model": {
         "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
-        "revision": "unknown",
+        "revision": "5ce31031dfdb",
         "quant": "Qwen4 NVFP4 (46.18 GB)",
         "size_bytes": null,
         "sha256": null
@@ -818,7 +818,7 @@
       "date": "2026-12-17",
       "model": {
         "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
-        "revision": "unknown",
+        "revision": "5ce31031dfdb",
         "quant": "Qwen4 NVFP4 (46.18 GB)",
         "size_bytes": null,
         "sha256": null
@@ -953,7 +953,7 @@
       "date": "2026-12-18",
       "model": {
         "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "unknown",
+        "revision": "3260a77d6f04",
         "quant": "Qwen4 trunk40-UD-IQ4_XS",
         "size_bytes": null,
         "sha256": null
@@ -998,7 +998,7 @@
       "date": "2026-12-18",
       "model": {
         "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "unknown",
+        "revision": "3260a77d6f04",
         "quant": "Qwen4 UD-IQ4_XS (+1207 MTP)",
         "size_bytes": null,
         "sha256": null
@@ -1043,7 +1043,7 @@
       "date": "2026-12-19",
       "model": {
         "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
-        "revision": "unknown",
+        "revision": "5ce31031dfdb",
         "quant": "Qwen4 NVFP4 (46.18 GB)",
         "size_bytes": null,
         "sha256": null
@@ -1088,7 +1088,7 @@
       "date": "2026-12-19",
       "model": {
         "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
-        "revision": "unknown",
+        "revision": "5ce31031dfdb",
         "quant": "Qwen4 NVFP4 (46.18 GB)",
         "size_bytes": null,
         "sha256": null
@@ -1133,7 +1133,7 @@
       "date": "2026-12-21",
       "model": {
         "hf_repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
-        "revision": "unknown",
+        "revision": "916bf4e6737f",
         "quant": "Muse INT4-Q4_K + DBlaze-P8 (Q8_0/BF16)",
         "size_bytes": null,
         "sha256": null
@@ -1178,7 +1178,7 @@
       "date": "2026-12-21",
       "model": {
         "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "unknown",
+        "revision": "3260a77d6f04",
         "quant": "Qwen4 trunk40-UD-IQ4_XS",
         "size_bytes": null,
         "sha256": null
@@ -1223,7 +1223,7 @@
       "date": "2026-12-21",
       "model": {
         "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
-        "revision": "unknown",
+        "revision": "3260a77d6f04",
         "quant": "Qwen4 trunk40-UD-IQ4_XS + DF2 selq4",
         "size_bytes": null,
         "sha256": null
@@ -1268,7 +1268,7 @@
       "date": "2026-12-17",
       "model": {
         "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
-        "revision": "unknown",
+        "revision": "8aa45ea4118e",
         "quant": "EXL3 2.92bpw mul1 + Engram",
         "size_bytes": null,
         "sha256": null
@@ -1313,7 +1313,7 @@
       "date": "2026-12-21",
       "model": {
         "hf_repo": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw",
-        "revision": "unknown",
+        "revision": "8aa45ea4118e",
         "quant": "EXL3 2.92bpw mul1 + Engram",
         "size_bytes": null,
         "sha256": null
