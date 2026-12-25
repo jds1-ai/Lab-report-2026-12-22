@@ -59,7 +59,6 @@ Every benchmark row and technical claim published in this repository adheres to 
 | 2026-12-22 | [Multi-Engine Lab Coverage Update](posts/2026-12-22-multi-engine-coverage-update/index.qmd) | Complete 7-day verified technical rollup (`2026-12-15T13:37:01Z`–`2026-12-22T13:13:00Z` UTC), prior-report caveat on `linux-nv-2x5060ti-b`, closure of `Trial S4` and `v0.15.0-rc.2` soak, 33 receipts (29 model/inference runs, 1 synthetic microbenchmark, 3 zero-GPU source/protocol audits) across 8 hardware IDs within 15 tracked configurations, 26 GitHub targets (37 actions) + 2 HF posts + 2 held audits + 5 prior-window resolutions |
 | 2026-12-22 | [Summary CSV](data/2026-12-22/lab_coverage_summary.csv) | Tabular benchmark metrics across all 33 receipts (8 hardware IDs within 15 tracked configurations) |
 | 2026-12-22 | [Machine-Readable Receipts](data/2026-12-22/receipts.json) | Structured JSON receipts validated against `templates/RECEIPT_SCHEMA.json` |
-| 2026-12-22 | [X Thread Draft](social/2026-12-22-x-thread-draft.md) | Companion social posts with verified handles and links |
 | — | [Daily Rollup Template](templates/DAILY_ROLLUP_TEMPLATE.qmd) | Reusable Quarto template for daily research rollups |
 | — | [Receipt Schema](templates/RECEIPT_SCHEMA.json) | JSON Schema (draft 2020-12) for machine-readable run receipts |
 

@@ -202,7 +202,6 @@ Across fifteen tracked configurations (12 Linux testbeds, 2 Windows 11 reference
 
 - Machine-readable receipts: [`receipts.json`](../../data/2026-12-22/receipts.json)
 - Summary CSV: [`lab_coverage_summary.csv`](../../data/2026-12-22/lab_coverage_summary.csv)
-- X companion thread draft: [`2026-12-22-x-thread-draft.md`](../../social/2026-12-22-x-thread-draft.md)
 - Prior reports: [`Lab-report-2026-12-15`](https://jds1-ai.github.io/Lab-report-2026-12-15/) · [`Lab-report-2026-12-06`](https://jds1-ai.github.io/Lab-report-2026-12-06/) · [`Lab-report-2026-12-04`](https://jds1-ai.github.io/Lab-report-2026-12-04/)
 
 Published by **`jds1-ai`** (owner/orchestrator). Measured, scored, audited, and drafted by the lab's **Claude agents**, **Google Antigravity (AGY) agents**, **Hermes agents**, and **Codex** (earlier matrix-multiply microbenchmark measurements); reviewed by the account owner before publication.
